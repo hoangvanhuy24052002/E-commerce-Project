@@ -1,73 +1,62 @@
 // src/components/auth/Login.js
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { Link, useNavigate } from 'react-router-dom';
-import { Form, Button, Row, Col, Container, Alert } from 'react-bootstrap';
-import { login } from '../../redux/slices/authSlice';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { Form, Button, Row, Col, Alert, Card } from 'react-bootstrap';
+import { login, clearError } from '../../redux/slices/authSlice';
 
 const Login = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  
+
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  
-  const { loading, error, isAuthenticated } = useSelector((state) => state.auth);
-  
+  const [searchParams] = useSearchParams();
+  const redirect = searchParams.get('redirect') || '/dashboard';
+
+  const { loading, error, userInfo } = useSelector((state) => state.auth);
+
   useEffect(() => {
-    if (isAuthenticated) {
-      navigate('/dashboard');
-    }
-  }, [isAuthenticated, navigate]);
-  
+    if (userInfo) navigate(redirect, { replace: true });
+  }, [userInfo, navigate, redirect]);
+
+  useEffect(() => {
+    dispatch(clearError());
+  }, [dispatch]);
+
   const submitHandler = (e) => {
     e.preventDefault();
     dispatch(login({ email, password }));
   };
-  
+
   return (
-    <Container>
-      <Row className="justify-content-md-center mt-5">
-        <Col xs={12} md={6}>
-          <h1>Sign In</h1>
+    <Row className="justify-content-center mt-4">
+      <Col xs={12} md={6} lg={5}>
+        <Card className="p-4 shadow-sm border-0">
+          <h1 className="h3 mb-3">Sign in</h1>
           {error && <Alert variant="danger">{error}</Alert>}
-          {loading && <div>Loading...</div>}
           <Form onSubmit={submitHandler}>
             <Form.Group controlId="email" className="mb-3">
-              <Form.Label>Email Address</Form.Label>
-              <Form.Control
-                type="email"
-                placeholder="Enter email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
+              <Form.Label>Email address</Form.Label>
+              <Form.Control type="email" placeholder="you@example.com" value={email} onChange={(e) => setEmail(e.target.value)} required />
             </Form.Group>
-            
             <Form.Group controlId="password" className="mb-3">
               <Form.Label>Password</Form.Label>
-              <Form.Control
-                type="password"
-                placeholder="Enter password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                required
-              />
+              <Form.Control type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
             </Form.Group>
-            
-            <Button type="submit" variant="primary" className="mt-3">
-              Sign In
+            <Button type="submit" className="w-100" disabled={loading}>
+              {loading ? 'Signing in...' : 'Sign in'}
             </Button>
           </Form>
-          
-          <Row className="py-3">
-            <Col>
-              New Customer? <Link to="/register">Register</Link>
-            </Col>
-          </Row>
-        </Col>
-      </Row>
-    </Container>
+          <div className="mt-3 small">
+            New customer? <Link to={`/register?redirect=${encodeURIComponent(redirect)}`}>Create an account</Link>
+          </div>
+          <div className="mt-2 small text-muted">
+            Demo login: customer@example.com / customer123 (admin: admin@example.com / admin123)
+          </div>
+        </Card>
+      </Col>
+    </Row>
   );
 };
 

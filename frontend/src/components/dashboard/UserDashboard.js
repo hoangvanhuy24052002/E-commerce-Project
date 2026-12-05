@@ -1,7 +1,7 @@
 // src/components/dashboard/UserDashboard.js
 import React from 'react';
 import { useSelector } from 'react-redux';
-import { Container, Row, Col, Card, Button, ListGroup } from 'react-bootstrap';
+import { Row, Col, Card, Button } from 'react-bootstrap';
 import { Link } from 'react-router-dom';
 
 const UserDashboard = () => {
@@ -9,7 +9,7 @@ const UserDashboard = () => {
   const { cartItems } = useSelector((state) => state.cart);
 
   return (
-    <Container className="py-5">
+    <>
       <h1 className="mb-4">Dashboard</h1>
       <Row>
         <Col md={4}>
@@ -76,7 +76,7 @@ const UserDashboard = () => {
           </Row>
           
           {userInfo?.isAdmin && (
-            <Card className="mb-4 bg-light">
+            <Card className="mb-4 border-primary">
               <Card.Body>
                 <Card.Title>Admin Controls</Card.Title>
                 <Card.Text>
@@ -90,7 +90,7 @@ const UserDashboard = () => {
           )}
         </Col>
       </Row>
-    </Container>
+    </>
   );
 };
 

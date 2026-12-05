@@ -10,7 +10,7 @@ const store = configureStore({
     auth: authReducer,
     products: productReducer,
     cart: cartReducer,
-    orders: orderReducer
+    orders: orderReducer,
   },
   devTools: process.env.NODE_ENV !== 'production',
 });
