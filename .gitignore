@@ -1,0 +1,15 @@
+# Dependencies (installed with npm install, never committed)
+node_modules/
+
+# Secrets: copy .env.example to .env locally instead
+.env
+.env.local
+
+# Build output
+frontend/build/
+
+# OS / editor files
+.DS_Store
+.vscode/
+.idea/
+*.log
